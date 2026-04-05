@@ -1,0 +1,20 @@
+[package]
+name = "decentralized_notary"
+version = "0.1.0"
+description = "Decentralized digital notary (Anchor) — STA-91"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "decentralized_notary"
+
+[features]
+no-entrypoint = []
+no-idl-build = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+default = []
+idl-build = ["anchor-lang/idl-build"]
+
+[dependencies]
+anchor-lang = "0.30.1"

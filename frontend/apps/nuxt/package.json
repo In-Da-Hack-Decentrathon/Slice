@@ -1,0 +1,29 @@
+{
+  "name": "sta-11-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev --host 0.0.0.0",
+    "dev:e2e": "nuxt prepare && E2E_DEV=1 NUXT_AUTH_USE_MOCK_BFF=true NUXT_NOTARY_USE_MOCK=true nuxt dev --host 0.0.0.0",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck",
+    "test:e2e": "playwright test",
+    "test:e2e:api": "playwright test --project=api",
+    "test:e2e:ci": "playwright test --project=api"
+  },
+  "dependencies": {
+    "nuxt": "^3.16.0",
+    "viem": "^2.23.0",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^22.13.0",
+    "typescript": "^5.7.3",
+    "vue-tsc": "^2.2.0"
+  }
+}

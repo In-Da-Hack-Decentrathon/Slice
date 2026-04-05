@@ -1,0 +1,29 @@
+{
+  "version": "2026-03-28",
+  "gates": {
+    "mint": {
+      "label": "Mint tokens",
+      "disclosure": {
+        "title": "Before you mint",
+        "body": "Minting creates onchain activity that may have tax, regulatory, or custody implications where you live. This MVP uses stubbed rules only — read carefully and confirm you understand before continuing.\n\nYou can leave this screen at any time; nothing is recorded until you complete mint in a later step."
+      },
+      "ineligibilityMessage": "Minting is not available for your profile right now based on eligibility checks (stub). If you think this is wrong, contact support — we will not complete this action until eligibility clears."
+    },
+    "transfer": {
+      "label": "Transfer asset",
+      "disclosure": {
+        "title": "Before you transfer",
+        "body": "Transfers may be irreversible. Verify the destination and network. Regulatory restrictions can apply depending on asset type and your location.\n\nYou can cancel and return to the previous screen without transferring."
+      },
+      "ineligibilityMessage": "Transfers are blocked for your profile at this time (stub compliance). Please review the explanation above or try again later."
+    },
+    "subscribe": {
+      "label": "Subscribe to updates",
+      "disclosure": {
+        "title": "Subscription & communications",
+        "body": "Subscribing may include product and legal notices by email or in-app. You can manage preferences where the product provides them.\n\nNo payment is taken on this step in the MVP shell."
+      },
+      "ineligibilityMessage": "This subscription offer is not available in your region for the MVP demo (stub). Choose another action or check back when eligibility expands."
+    }
+  }
+}

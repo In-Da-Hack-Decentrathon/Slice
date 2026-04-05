@@ -1,0 +1,45 @@
+{
+  "$id": "https://schemas.decentraphon.local/kratos/identity.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Decentraphon identity traits (Kratos)",
+  "type": "object",
+  "properties": {
+    "traits": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "title": "E-mail",
+          "ory.sh/kratos": {
+            "credentials": {
+              "password": {
+                "identifier": true
+              }
+            },
+            "verification": {
+              "via": "email"
+            },
+            "recovery": {
+              "via": "email"
+            }
+          }
+        },
+        "wallet_address": {
+          "type": "string",
+          "title": "Verified wallet address",
+          "description": "0x-prefixed address after sign-a-nonce proof (ADR STA-82 §6).",
+          "pattern": "^0x[a-fA-F0-9]{40}$",
+          "maxLength": 42
+        },
+        "wallet_verified_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Last wallet verification time"
+        }
+      },
+      "required": ["email"],
+      "additionalProperties": false
+    }
+  }
+}

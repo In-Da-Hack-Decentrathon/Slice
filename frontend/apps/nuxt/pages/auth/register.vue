@@ -1,0 +1,182 @@
+<script setup lang="ts">
+import type { LoginResponse } from "~/types/auth-api";
+
+const { t, te } = useAuthI18n();
+const { applyLogin } = useAuthSession();
+
+useHead({ title: computed(() => t("register.title")) });
+
+const email = ref("");
+const password = ref("");
+const pending = ref(false);
+const errorMessage = ref<string | null>(null);
+const errorAlertRef = ref<HTMLElement | null>(null);
+
+watch(errorMessage, async (msg) => {
+  if (!msg) return;
+  await nextTick();
+  errorAlertRef.value?.focus();
+});
+
+async function onSubmit() {
+  errorMessage.value = null;
+  pending.value = true;
+  try {
+    const res = await $fetch<LoginResponse>("/api/auth/register", {
+      method: "POST",
+      body: { email: email.value, password: password.value },
+    });
+    if (!res.ok) {
+      errorMessage.value = te(res.error.id);
+      return;
+    }
+    applyLogin(res.session);
+    await navigateTo("/");
+  } catch {
+    errorMessage.value = t("error.generic");
+  } finally {
+    pending.value = false;
+  }
+}
+</script>
+
+<template>
+  <div class="page">
+    <header class="hero">
+      <p class="eyebrow">Ory Kratos · STA-89</p>
+      <h1 id="auth-register-heading" tabindex="-1">{{ t("register.title") }}</h1>
+      <p class="lede">{{ t("register.lede") }}</p>
+    </header>
+
+    <main class="card">
+      <ClientOnly>
+        <AuthLocaleSelect />
+        <AuthNav />
+        <form class="form" @submit.prevent="onSubmit">
+          <label class="field">
+            <span>{{ t("register.email") }}</span>
+            <input v-model="email" type="email" autocomplete="email" required />
+          </label>
+          <label class="field">
+            <span>{{ t("register.password") }}</span>
+            <input
+              v-model="password"
+              type="password"
+              autocomplete="new-password"
+              required
+            />
+          </label>
+          <div
+            v-if="errorMessage"
+            ref="errorAlertRef"
+            tabindex="-1"
+            class="alert"
+            role="alert"
+          >
+            {{ errorMessage }}
+          </div>
+          <button type="submit" class="btn primary" :disabled="pending">
+            {{ pending ? t("register.pending") : t("register.submit") }}
+          </button>
+        </form>
+      </ClientOnly>
+    </main>
+  </div>
+</template>
+
+<style scoped>
+.page {
+  min-height: 100vh;
+  margin: 0 auto;
+  max-width: min(40rem, 100%);
+  padding: 2.5rem 1.5rem 3rem;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  line-height: 1.55;
+  color: #0f172a;
+  background: linear-gradient(160deg, #f8fafc 0%, #e2e8f0 100%);
+}
+
+.hero {
+  margin-bottom: 1.5rem;
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  margin: 0 0 0.35rem;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.65rem;
+}
+
+.lede {
+  margin: 0;
+  color: #475569;
+  font-size: 0.98rem;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem 1.35rem;
+  border: 1px solid rgb(226 232 240 / 0.95);
+  box-shadow: 0 4px 12px rgb(15 23 42 / 6%);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  color: #334155;
+}
+
+.field input {
+  font: inherit;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+}
+
+.alert {
+  padding: 0.55rem 0.65rem;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #991b1b;
+  font-size: 0.9rem;
+}
+
+.btn {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 0.55rem 1rem;
+  border: 1px solid transparent;
+  align-self: flex-start;
+}
+
+.btn.primary {
+  background: #0f172a;
+  color: #fff;
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+</style>

@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "decentraphon": {
+      "command": "bun",
+      "args": ["run", "src/mcp/stdio.ts"],
+      "cwd": "."
+    },
+    "bun-doc-mcp": {
+      "type": "stdio",
+      "command": "bunx",
+      "args": ["bun-doc-mcp"]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+[workspace]
+resolver = "2"
+members = [
+    "programs/identity",
+    "programs/asset_registry",
+    "programs/validation",
+    "programs/agreement",
+    "programs/execution",
+    "programs/router",
+    "programs/appraisal",
+    "programs/vault",
+    "programs/auction",
+    "programs/compliance",
+    "programs/market",
+]
+
+[workspace.dependencies]
+anchor-lang = "0.31"
+anchor-spl = "0.31"
+
+[profile.release]
+overflow-checks = true

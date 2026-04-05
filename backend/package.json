@@ -1,0 +1,60 @@
+{
+  "name": "decentraphon-backend",
+  "module": "src/index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "build": "bun build src/index.ts --outdir dist --target bun",
+    "start": "bun run src/index.ts",
+    "mcp": "bun run src/mcp/stdio.ts",
+    "db:generate": "bunx drizzle-kit generate",
+    "db:migrate": "bun run src/db/migrate.ts",
+    "db:seed": "bun run src/db/seeds/index.ts",
+    "db:seed:mock": "bun run src/db/seeds/index.ts mock",
+    "db:seed:blockchain": "bun run src/db/seeds/index.ts blockchain",
+    "db:seed:kz": "bun run src/db/seeds/index.ts kz",
+    "seed:kz:devnet": "bun run scripts/seed-kz-devnet.ts",
+    "db:setup": "bun run db:migrate && bun run db:seed",
+    "cli:keys": "bun run src/cli/api-keys.ts",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "npx --yes tsx tests/walletLink.test.ts && npx --yes tsx tests/kratosWebhook.test.ts && npx --yes tsx tests/kratosSession.test.ts && npx --yes tsx tests/kratosProxy.test.ts && npx --yes tsx tests/solanaNotary.test.ts",
+    "test:kratos": "npm run test:unit",
+    "solana:devnet:demo-tx": "tsx scripts/devnet-demo-tx.ts",
+    "pretest": "node -e \"if(process.env.NODE_ENV==='production'){console.error('Use NODE_ENV=development for npm test (devDependencies).');process.exit(1)}\"",
+    "anchor:test": "anchor test",
+    "test": "npm run typecheck && npm run test:unit && npx --yes bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/chai": "^4.3.11",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^22.10.2",
+    "chai": "^4.4.1",
+    "drizzle-kit": "^0.31.10",
+    "mocha": "^10.7.3",
+    "ts-mocha": "^10.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.8.2"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.32.1",
+    "@elysiajs/bearer": "^1.4.3",
+    "@elysiajs/cors": "^1.3.1",
+    "@elysiajs/swagger": "^1.3.1",
+    "@irys/upload": "^0.0.15",
+    "@irys/upload-solana": "^0.1.8",
+    "@modelcontextprotocol/sdk": "^1.28.0",
+    "@solana/web3.js": "^1.98.4",
+    "bs58": "^6.0.0",
+    "drizzle-orm": "^0.45.2",
+    "elysia": "^1.4.28",
+    "otpauth": "^9.5.0",
+    "postgres": "^3.4.8",
+    "tweetnacl": "^1.0.3",
+    "viem": "^2.47.6"
+  }
+}

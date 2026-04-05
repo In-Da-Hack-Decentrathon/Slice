@@ -1,0 +1,26 @@
+[toolchain]
+anchor_version = "0.31.1"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.devnet]
+agreement = "8ig4EgecyogWmQDreFhL1oSy1K1xMqsoezmcwyNYdCxJ"
+asset_registry = "6f5MvzPmBw9n9dTvX6UWMVHAYPwtPjbjUwKytKRdo1jR"
+execution = "AXFHheQf3zTJpkaPn9VbisZGi5qrMnZSvMDUhFHo8gxr"
+identity = "CYJDSpMy39pSNgWs9YFeoqbLXuMC8LLg8mrD8DJdTPox"
+router = "EncUKRwbJNy2f9qfMi4xt6SLYppd3GvFNoiEuDpXCUQf"
+validation = "7yqgQojYbMyEFH8zxbvccBXk63y6T9tuuzWHyKYsE4Y6"
+appraisal = "4rLXmheTf9CnG5Y4wwXVoP8YqYcZzDtxhaHsUHCcaDXT"
+vault = "8w9roRkdTZiTQNcvsgSdfpnvKeUJjQXkusABNw7rriQL"
+auction = "2QNKfqto6ZmAGXucB7adRyxKqGRapF9saUnzNqMPP3zP"
+compliance = "7ggxMtoTYgPkFivePaJuj2XJE4yT7Ko5tTcGW1u55F2n"
+market = "GzvNK4NGR9pRxa9obAdenGEu9wws2bF8ZhsrHrhRYuRN"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "devnet"
+wallet = "~/.config/solana/id.json"

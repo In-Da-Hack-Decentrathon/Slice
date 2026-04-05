@@ -1,0 +1,9 @@
+{
+  "extends": "./.nuxt/tsconfig.json",
+  "exclude": [
+    "node_modules",
+    ".output",
+    "playwright.config.ts",
+    "tests/e2e/**"
+  ]
+}

@@ -1,0 +1,26 @@
+[package]
+name = "execution"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+anchor-lang = { workspace = true }
+identity = { path = "../identity", features = ["no-entrypoint"] }
+agreement = { path = "../agreement", features = ["no-entrypoint"] }
+
+[features]
+idl-build = ["anchor-lang/idl-build"]
+no-entrypoint = []
+cpi = ["no-entrypoint"]
+no-idl = []
+no-log-ix-name = []
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+[lints.rust]
+unexpected_cfgs = { level = "allow", check-cfg = ['cfg(feature, values("no-entrypoint", "cpi", "no-idl", "no-log-ix-name", "anchor-debug", "custom-heap", "custom-panic"))'] }
+deprecated = "allow"

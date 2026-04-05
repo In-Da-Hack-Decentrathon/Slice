@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+
+# Build artifacts
+dist/
+target/
+.next/
+.anchor/
+storybook-static/
+test-ledger/
+
+# Environment
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Lock files
+bun.lock
+package-lock.json
+Cargo.lock
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Cache
+.cache/
+.eslintcache
+*.tsbuildinfo
+
+# Testing
+coverage/
+
+# AI config
+CLAUDE.md
+AGENTS.md
+.claude/

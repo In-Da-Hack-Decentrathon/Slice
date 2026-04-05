@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "solana-dev": {
+      "command": "/home/nik/ai-agents/decentraphon/solana/tools/mcp-solana/target/release/mcp-solana",
+      "args": []
+    }
+  }
+}
